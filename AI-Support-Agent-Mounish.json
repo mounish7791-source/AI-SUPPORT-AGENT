@@ -1,0 +1,122 @@
+{
+  "name": "AI-Support-Agent-Mounish",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c7ab3cfe-d03d-4207-9bd7-e76a35c723f2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0263820d-2f2d-4f0a-ab1d-6ff42575bc62",
+              "name": "query",
+              "value": "my website is down",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "07443ff3-d82f-4fe1-a9a7-b2c09c1c4bb5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a support ticket classifier.\n\nClassify the customer query into exactly one category:\n\nTechnical Issue\nBilling Issue\nAccount Issue\nFeature Request\nBug Report\nGeneral Inquiry\n\nCustomer Query:\n{{ $json.query }}\n\nReturn only the category name.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9e59069a-b39c-40a2-b26a-0d954dfdecf7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        224
+      ],
+      "id": "5dc8f4c3-35f6-4e8a-a3ab-cd6887d09cef",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "M22rAMBA90ACvOoO",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "896a48f4-c88c-4b23-8605-7c6aca439366",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d370be453ca561a327e0042157456a618de54a5a8a2458825cfce4fc14805e3d"
+  },
+  "id": "aiWRKnY1zLujllsG",
+  "tags": []
+}
